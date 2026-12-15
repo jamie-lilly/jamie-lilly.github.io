@@ -1,0 +1,94 @@
+@article{lilly2027,
+  title = {Viability of Tensor Train Methods for Geophysical Fluid Dynamics},
+  author = {Lilly, Jamie and DeSantis, Derek and Petersen, Mark R.},
+  year = 2027,
+  month = jan,
+  journal = {Journal of Computational Physics},
+  volume = {569},
+  pages = {115465},
+  issn = {0021-9991},
+  doi = {10.1016/j.jcp.2026.115465},
+  abstract = {Tensor train (TT) methods have recently gained popularity for accelerating the solving of systems of PDEs. Here, we evaluate the performance of TT methods in the context of geophysical fluid dynamics (GFD) using the shallow water equations and a discretization scheme employed by the ocean component of the Energy Exascale Earth System Model (E3SM). Through a suite of four test cases of increasing complexity, we evaluate TT methods in terms of how much TT is able to compress the model state, the error incurred by the TT approximation, and the speedup obtained by TT versus an optimal standard non-TT implementation in a representative subproblem. We show that though TT is able to effectively compress and speed up simple flows, it struggles to efficiently represent more complex states that are common in realistic GFD applications.},
+  pdf = {Lilly_TTforSWEs.pdf}
+}
+
+@article{danis2025,
+  title = {{{High-Order Tensor-Train Finite Volume Methods}} for {{Shallow Water Equations}}},
+  author = {Danis, M. Engin and Truong, Duc P. and DeSantis, Derek and Lilly, Jamie and Petersen, Mark R. and Rasmussen, Kim {\O} and Alexandrov, Boian S.},
+  year = {2025},
+  month = jun,
+  journal = {Monthly Weather Review},
+  publisher = {American Meteorological Society},
+  issn = {1520-0493, 0027-0644},
+  doi = {10.1175/MWR-D-24-0165.1},
+  abstract = {In this paper, we introduce high-order tensor-train (TT) finite volume methods for the Shallow Water Equations (SWEs). We present the implementation of the 3rd order Upwind and the 5th order Upwind and Weighted Essentially Non-Oscillatory (WENO) reconstruction schemes in the TT format. It is shown in detail that the linear upwind schemes can be implemented by directly manipulating the TT cores while the WENO scheme requires the use of TT cross interpolation for the nonlinear reconstruction. In the development of numerical fluxes, we directly compute the flux for the linear SWEs without using TT rounding or cross interpolation. For the nonlinear SWEs where the TT reciprocal of the shallow water layer thickness is needed for fluxes, we develop an approximation algorithm using Taylor series to compute the TT reciprocal. The performance of the TT finite volume solver with linear and nonlinear reconstruction options is investigated under a physically relevant set of validation problems. In all test cases, the TT finite volume method maintains the formal high-order accuracy of the corresponding traditional finite volume method. In terms of speed, the TT solver achieves up to 124x acceleration of the traditional full-tensor scheme.},
+  chapter = {Monthly Weather Review},
+  langid = {english},
+  pdf = {Danis_TTSWE.pdf}
+}
+
+@article{lilly2025,
+  title = {Local Time-Stepping for the Shallow Water Equations Using {{CFL}} Optimized Forward-Backward {{Runge-Kutta}} Schemes},
+  author = {Lilly, Jamie M. and Capodaglio, Giacomo and Engwirda, Darren and Higdon, Robert L. and Petersen, Mark R.},
+  year = {2025},
+  month = jan,
+  journal = {Journal of Computational Physics},
+  volume = {520},
+  pages = {113511},
+  issn = {0021-9991},
+  doi = {10.1016/j.jcp.2024.113511},
+  abstract = {The Courant--Friedrichs--Lewy (CFL) condition is a well known, necessary condition for the stability of explicit time-stepping schemes that effectively places a limit on the size of the largest admittable time-step for a given problem. We formulate and present a new local time-stepping (LTS) scheme optimized, in the CFL sense, for the shallow water equations (SWEs). This new scheme, called FB-LTS, is based on the CFL optimized forward-backward Runge-Kutta schemes from Lilly et al. [16]. We show that FB-LTS maintains exact conservation of mass and absolute vorticity when applied to the TRiSK spatial discretization [21], and provide numerical experiments showing that it retains the temporal order of the scheme on which it is based (second order). We implement FB-LTS, along with a certain operator splitting, in MPAS-Ocean to test computational performance. This scheme, SplitFB-LTS, is up to 10 times faster than the classical four-stage, fourth-order Runge-Kutta method (RK4), and 2.3 times faster than an existing strong stability preserving Runge-Kutta based LTS scheme with the same operator splitting (SplitLTS3). Despite this significant increase in efficiency, the solutions produced by SplitFB-LTS are qualitatively equivalent to those produced by both RK4 and SplitLTS3.},
+  keywords = {CFL condition,MPAS-Ocean,Shallow water,Storm surge,Time-stepping,TRiSK},
+  pdf = {Lilly_LTSforSWEs.pdf}
+}
+
+
+@article{lilly2023cfl,
+  title = {{{CFL Optimized Forward}}{\textendash}{{Backward Runge}}{\textendash}{{Kutta Schemes}} for the {{Shallow-Water Equations}}},
+  author = {Lilly, Jamie M. and Engwirda, Darren and Capodaglio, Giacomo and Higdon, Robert L. and Petersen, Mark R.},
+  year = {2023},
+  month = dec,
+  journal = {Monthly Weather Review},
+  volume = {151},
+  number = {12},
+  pages = {3191--3208},
+  publisher = {{American Meteorological Society}},
+  issn = {1520-0493, 0027-0644},
+  doi = {10.1175/MWR-D-23-0113.1},
+  abstract = {Abstract We present the formulation and optimization of a Runge{\textendash}Kutta-type time-stepping scheme for solving the shallow-water equations, aimed at substantially increasing the effective allowable time step over that of comparable methods. This scheme, called FB-RK(3,2), uses weighted forward{\textendash}backward averaging of thickness data to advance the momentum equation. The weights for this averaging are chosen with an optimization process that employs a von Neumann{\textendash}type analysis, ensuring that the weights maximize the admittable Courant number. Through a simplified local truncation error analysis and numerical experiments, we show that the method is at least second-order in time for any choice of weights and exhibits low dispersion and dissipation errors for well-resolved waves. Further, we show that an optimized FB-RK(3,2) can take time steps up to 2.8 times as large as a popular three-stage, third-order strong stability-preserving Runge{\textendash}Kutta method in a quasi-linear test case. In fully nonlinear shallow-water test cases relevant to oceanic and atmospheric flows, FB-RK(3,2) outperforms SSPRK3 in admittable time step by factors roughly between 1.6 and 2.2, making the scheme approximately twice as computationally efficient with little to no effect on solution quality. Significance Statement The purpose of this work is to develop and optimize time-stepping schemes for models relevant to oceanic and atmospheric flows. Specifically, for the shallow-water equations we optimize for schemes that can take time steps as large as possible while retaining solution quality. We find that our optimized schemes can take time steps between 1.6 and 2.2 times larger than schemes that cost the same number of floating point operations, translating directly to a corresponding speedup. Our ultimate goal is to use these schemes in climate-scale simulations.},
+  chapter = {Monthly Weather Review},
+  langid = {english},
+  pdf = {Lilly_CFLOptimized.pdf}
+}
+
+@article{lilly2023storm,
+  title = {Storm {{Surge Modeling}} as an {{Application}} of {{Local Time-Stepping}} in {{MPAS-Ocean}}},
+  author = {Lilly, Jamie M. and Capodaglio, Giacomo and Petersen, Mark R. and Brus, Steven R. and Engwirda, Darren and Higdon, Robert L.},
+  year = {2023},
+  month = {jan},
+  journal = {Journal of Advances in Modeling Earth Systems},
+  volume = {15},
+  number = {1},
+  pages = {e2022MS003327},
+  issn = {1942-2466},
+  doi = {10.1029/2022MS003327},
+  abstract = {This paper presents the first practical application of local time-stepping (LTS) schemes in the Model for Prediction Across Scales-Ocean (MPAS-O). We use LTS schemes in a single-layer, global ocean model that predicts the storm surge around the eastern coast of the United States during Hurricane Sandy. The variable-resolution meshes used are of unprecedentedly high resolution in MPAS-O, containing cells as small as 125 m wide in Delaware Bay. It is shown that a particular, third-order LTS scheme (LTS3) produces sea-surface height solutions that are of comparable quality to solutions produced by the classical four-stage, fourth-order Runge-Kutta method (RK4) with a uniform time step on the same meshes. Furthermore, LTS3 is up to 35\% faster in the best cases considered, where the number of cells using the coarse time-step relative to those using the fine time-step is as low as 1:1. This shows that LTS schemes are viable for use in MPAS-O with the added benefit of substantially less computational cost. The results of these performance experiments inform us of the requirements for efficient mesh design and configuration of LTS regions for LTS schemes. In particular, we see that for LTS to be efficient on a given mesh, it is important to have enough cells using the coarse time-step relative to those using the fine time-step, typically at least 1:5 to see an increase in performance.},
+  langid = {english},
+  keywords = {local time-stepping,MPAS-O,ocean modeling,storm surge},
+  pdf = {Lilly_StormSurge.pdf}
+}
+
+@article{brown2020,
+    title = "Hilbert modular forms and codes over $\mathbb{F}_\{p^2\}$",
+    journal = "Finite Fields and Their Applications",
+    volume = "67",
+    pages = "101731",
+    year = "2020",
+    issn = "1071-5797",
+    doi = {10.1016/j.ffa.2020.101731},
+    author = "Jim Brown and Beren Gunsolus and Jamie Lilly and Felice Manganiello",
+    keywords = "Coding theory, Lattices, Theta series",
+    abstract = "Let $p$ be an odd prime and consider the finite field $\mathbb{F}_\{p^2\}$. Given a linear code $C \subset \mathbb{F}_\{p^2\}^n$, we use algebraic number theory to construct an associated lattice $\Lambda_C \subseteq {O}_L^n$ for $L$ an algebraic number field and ${O}_L$ the ring of integers of $L$. We attach a theta series ${\theta}_\{\Lambda_{C}\}$ to the lattice $\Lambda_C$ and prove a relation between $\theta_\{\Lambda_C\}$  and the complete weight enumerator evaluated on weight one theta series.",
+    pdf = {Brown_HilbertModularForms.pdf}
+}
+
